@@ -23,3 +23,23 @@ From `q05`, `n_union_all` is 1,501, while `n_union` is 1,261. The difference of 
 3. `unique_phone`: Prevented two subscribers from sharing the same phone number. Without it, merging data from multiple sources could incorrectly link two different people.
 4. `not_null_name`: Prevented a subscriber from having a NULL name. Without it, personalized customer service or communication would fail.
 5. `fk_unknown_subscriber`: Prevented logging a ticket for a subscriber (S9999) that doesn't exist. Without it, ticket resolution metrics would be skewed by "ghost" tickets.
+
+### Part C: Statistical Evidence
+
+**C-1. For each of T1 to T5, write H0, H1, why this test and not another, and the decision in one plain sentence a care manager would understand.**
+*   **T1 (One-sample t-test):** H0: Mean resolution time is 24 hours. H1: Mean resolution time is not 24 hours. *Why:* We are comparing a single sample mean against a known standard. *Decision:* We reject the null hypothesis. *Manager translation:* Our average resolution time is significantly different from our 24-hour promise.
+*   **T2 (Two-sample t-test):** H0: Mean resolution time on weekends equals weekdays. H1: They differ. *Why:* We are comparing two independent groups (weekday vs weekend). *Decision:* We reject the null hypothesis. *Manager translation:* Tickets take a different amount of time to resolve depending on whether they are opened on a weekend versus a weekday.
+*   **T3 (Paired t-test):** H0: Mean difference in agent resolution time before/after is 0. H1: It is not 0. *Why:* We are looking at the same 30 agents measured twice (paired data). *Decision:* We reject the null hypothesis. *Manager translation:* The new process/training significantly changed how fast our agents resolve tickets.
+*   **T4 (One-way ANOVA):** H0: Mean resolution time is equal across all 4 metro cities. H1: At least one city differs. *Why:* We are comparing means across more than two independent groups. *Decision:* We reject the null hypothesis. *Manager translation:* Performance is not uniform; certain cities are significantly slower than others.
+*   **T5 (Chi-square):** H0: City and ticket channel are independent. H1: They are dependent. *Why:* We are testing the relationship between two categorical variables. *Decision:* We reject the null hypothesis. *Manager translation:* How customers contact us (app, call, store) depends heavily on which city they are in.
+
+**C-2. Trade-off. From error_rates.csv: what is the Type I error rate you measured at each sample size, is the power (1 - Type II error rate) at a true mean of 28 hours, and what would it cost, in extra tickets to review, to move from 40 to 160 tickets per study?**
+Looking at `error_rates.csv`, when the true mean is 24 (H0 is true), the Type I error rate (false positive) is approximately 0.05 at both n=40 and n=160, which aligns with our alpha of 0.05. When the true mean is 28 (H0 is false), the power (1 - Type II error rate) jumps from roughly 0.26 at n=40 to roughly 0.89 at n=160. Moving from 40 to 160 tickets per study means we have to review an extra 120 tickets per study, which costs more manual effort, but it drastically increases our ability to detect a real 4-hour delay (power).
+
+**C-3. For each of the three charts write the audience, the one-sentence message with its number, and why the chart type fits that message.**
+1. `chart_city_bar`: Audience is Operations Managers. Message: "Hyderabad and Mumbai have the highest average resolution times, exceeding 25 hours." Bar charts are best for comparing a single metric across discrete categories.
+2. `chart_resolution_hist`: Audience is the Support Team. Message: "The vast majority of tickets are resolved in under 30 hours, but there is a long tail of outliers." Histograms show the distribution and skewness of continuous data.
+3. `chart_corr_heatmap`: Audience is Data Scientists / Retention Team. Message: "Tenure and monthly charges have the strongest negative correlation with churn." Heatmaps are perfect for visualizing the magnitude and direction of relationships across many variables at once.
+
+**C-4. Trade-off. Using outliers.csv, say which rule you would use to send slow tickets for manual review, how many tickets that sends, and what a stricter and a looser rule would cost or miss.**
+I would use the **IQR 1.5 rule**, which flags 160 tickets for manual review. A looser rule (IQR 3.0) would only send 34 tickets, saving reviewer time but missing many moderately slow tickets that could frustrate customers. A stricter rule (IQR 1.0) would send 254 tickets, ensuring almost no slow ticket is missed, but costing the company significant manual review hours.
