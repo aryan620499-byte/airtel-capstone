@@ -1,0 +1,26 @@
+ticket_id,status,attempts,failure_reason,issue_type,urgency,subscriber_id,created_at,risk_band,churn_probability,u_rank,r_rank
+T0003,accepted,2,,technical,urgent,S0995,2026-08-02 08:10:00,High,0.7303,0,0
+T0049,accepted,1,,technical,urgent,S2189,2026-08-02 21:23:00,High,0.3474,0,0
+T0051,accepted,1,,technical,urgent,S0096,2026-08-03 08:15:00,High,0.421,0,0
+T0068,accepted,1,,billing,urgent,S1190,2026-08-03 12:22:00,High,0.9347,0,0
+T0069,accepted,2,,billing,urgent,S0096,2026-08-03 12:26:00,High,0.421,0,0
+T0106,accepted,1,,billing,urgent,S2391,2026-08-04 12:10:00,High,0.8505,0,0
+T0129,accepted,1,,technical,urgent,S2317,2026-08-04 21:06:00,High,0.4799,0,0
+T0135,accepted,1,,technical,urgent,S1767,2026-08-05 08:27:00,High,0.5717,0,0
+T0158,accepted,2,,billing,urgent,S0085,2026-08-05 20:26:00,High,0.3693,0,0
+T0160,accepted,1,,technical,urgent,S1839,2026-08-05 21:03:00,High,0.397,0,0
+T0168,accepted,2,,billing,urgent,S0148,2026-08-06 11:14:00,High,0.3339,0,0
+T0170,accepted,1,,technical,urgent,S1278,2026-08-06 11:34:00,High,0.3299,0,0
+T0175,accepted,2,,technical,urgent,S2314,2026-08-06 14:35:00,High,0.3411,0,0
+T0198,accepted,1,,billing,urgent,S1629,2026-08-07 09:43:00,High,0.5795,0,0
+T0210,accepted,1,,technical,urgent,S0797,2026-08-07 13:22:00,High,0.55,0,0
+T0220,accepted,1,,billing,urgent,S0823,2026-08-07 17:33:00,High,0.4606,0,0
+T0234,accepted,1,,billing,urgent,S0060,2026-08-08 09:50:00,High,0.977,0,0
+T0243,accepted,2,,technical,urgent,S0553,2026-08-08 13:28:00,High,0.7902,0,0
+T0250,accepted,1,,technical,urgent,S1961,2026-08-08 17:19:00,High,0.4843,0,0
+T0256,accepted,1,,billing,urgent,S2314,2026-08-08 20:26:00,High,0.3411,0,0
+T0265,accepted,1,,technical,urgent,S1576,2026-08-09 09:28:00,High,0.9777,0,0
+T0269,accepted,1,,technical,urgent,S1087,2026-08-09 11:55:00,High,0.3074,0,0
+T0281,accepted,1,,billing,urgent,S2022,2026-08-09 19:20:00,High,0.649,0,0
+T0283,accepted,2,,billing,urgent,S1344,2026-08-10 09:34:00,High,0.4343,0,0
+T0287,accepted,1,,billing,urgent,S0219,2026-08-10 12:13:00,High,0.532,0,0
